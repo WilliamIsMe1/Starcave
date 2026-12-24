@@ -66,7 +66,7 @@ public class WorldRenderer implements Renderer {
         Texture TERRAIN = starcave.TEXTURE_MANAGER.get(Identifier.of(Starcave.NAMESPACE, "textures/atlas/terrain"));
         TERRAIN_SHADER.bind();
         TERRAIN.bind();
-        PERSPECTIVE_MATRIX.perspective(70.0f, (float) (starcave.WINDOW).getWidth() / starcave.WINDOW.getHeight(), 0.01f, 1000f);
+        PERSPECTIVE_MATRIX.identity().perspective((float) Math.toRadians(70.0), (float) (starcave.WINDOW).getWidth() / starcave.WINDOW.getHeight(), 0.01f, 1000f);
         TERRAIN_SHADER.setUniform("Projection", PERSPECTIVE_MATRIX);
         TERRAIN_SHADER.setUniform("View", CameraUtil.getView(player.getCameraPosition(), player.getCameraDirection(), CAMERA_MATRIX));
 
@@ -89,7 +89,7 @@ public class WorldRenderer implements Renderer {
 
                     // TODO if dirty, remesh in separate thread but upload in this thread
 
-                    TERRAIN_SHADER.setUniform("Model", new Matrix4f().identity().translate(x * 32, y * 32, z * 32));
+                    TERRAIN_SHADER.setUniform("Model", new Matrix4f().identity());
                     chunkMeshes.get(x, y, z).render();
                 }
             }

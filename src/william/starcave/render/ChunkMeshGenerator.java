@@ -22,7 +22,7 @@ public class ChunkMeshGenerator implements MeshGenerator<World> {
     private static final VertexFormat meshFormat = new VertexFormat(
             new VertexFormat.Attribute(VertexFormat.Attribute.Type.FLOAT, 3),
             new VertexFormat.Attribute(VertexFormat.Attribute.Type.FLOAT, 2));
-    private final ByteBuffer meshBuffer = MemoryUtil.memCalloc(32 * 32 * 32 * 6 * 6 * 5);
+    private final ByteBuffer meshBuffer = MemoryUtil.memCalloc(32 * 32 * 32 * 6 * 6 * 5 * Float.BYTES);
     private final FloatBuffer meshView;
     private boolean cleanedUp = false;
 
@@ -49,6 +49,7 @@ public class ChunkMeshGenerator implements MeshGenerator<World> {
     public Mesh generateMesh(World i) {
         LOGGER.trace("generateMesh start chunk=({}, {}, {})", cX, cY, cZ);
         meshBuffer.clear();
+        meshView.clear();
         vertexCount = 0;
 
         int cMinX = cX << 5;

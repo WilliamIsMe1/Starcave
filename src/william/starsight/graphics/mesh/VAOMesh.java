@@ -35,6 +35,7 @@ public class VAOMesh implements Mesh {
         }
         this.vertexData = vertexData;
         this.vertexCount = vertexCount;
+        vertexData.limit(vertexCount * vertexFormat.getCountBytes());
         this.ownsVertexData = false;
     }
 

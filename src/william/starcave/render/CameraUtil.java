@@ -12,7 +12,7 @@ public class CameraUtil {
     private static final Vector3fc WORLD_UP = new Vector3f(0, 1, 0);
 
     public static Matrix4f getView(Vector3f position, Vector3f direction, Matrix4f dest) {
-        return dest.zero().lookAt(position, TEMP_VECTOR1.set(position).add(direction), WORLD_UP, dest);
+        return dest.identity().lookAt(position, TEMP_VECTOR1.set(position).add(direction), WORLD_UP, dest);
     }
 
     public static Matrix4f getView(Vector3f position, Vector3f direction) {

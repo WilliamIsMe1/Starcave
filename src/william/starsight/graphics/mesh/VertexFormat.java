@@ -15,11 +15,11 @@ public class VertexFormat {
     public void setupVAO(int vao) {
         glBindVertexArray(vao);
 
-        int stride = 0;
+        int stride = getCountBytes();
+        int offset = 0;
         int index = 0;
         for (Attribute a : attributes) {
-            stride = a.setUpAttributeAndAdvanceStride(index, stride);
-            index++;
+            offset = a.setUpAttributeAndAdvanceOffset(index++, stride, offset);
         }
 
         glBindVertexArray(0);
@@ -50,14 +50,14 @@ public class VertexFormat {
             this.count = count;
         }
 
-        int setUpAttributeAndAdvanceStride(int idx, int currentStride) {
+        int setUpAttributeAndAdvanceOffset(int idx, int stride, int offset) {
             glEnableVertexAttribArray(idx);
             if (type == Type.INT) {
-                glVertexAttribIPointer(idx, count, type.glEnum, type.size * count, currentStride);
+                glVertexAttribIPointer(idx, count, type.glEnum, stride, offset);
             } else {
-                glVertexAttribPointer(idx, count, type.glEnum, false, type.size * count, currentStride);
+                glVertexAttribPointer(idx, count, type.glEnum, false, stride, offset);
             }
-            return currentStride + type.size * count;
+            return offset + type.size * count;
         }
 
         public enum Type {
