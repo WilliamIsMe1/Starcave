@@ -1,7 +1,6 @@
 package william.starsight.graphics.mesh;
 
 import org.lwjgl.system.MemoryUtil;
-import william.starsight.graphics.utility.OpenGLUtilities;
 
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;

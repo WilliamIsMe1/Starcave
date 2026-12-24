@@ -1,7 +1,6 @@
 package william.starsight.graphics.mesh;
 
 import org.jetbrains.annotations.NotNull;
-import william.starsight.graphics.utility.OpenGLUtilities;
 
 import static org.lwjgl.opengl.GL33.*;
 
@@ -53,7 +52,7 @@ public class VertexFormat {
         int setUpAttributeAndAdvanceOffset(int idx, int stride, int offset) {
             glEnableVertexAttribArray(idx);
             if (type == Type.INT) {
-                glVertexAttribIPointer(idx, count, type.glEnum, stride, offset);
+                glVertexAttribIPointer(idx, count, type.glEnum, stride, offset); // NOTE Credits to Claude for this function here. I messed up a few things about stride and offset.
             } else {
                 glVertexAttribPointer(idx, count, type.glEnum, false, stride, offset);
             }
