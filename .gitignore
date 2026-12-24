@@ -32,3 +32,4 @@ bin/
 
 ### Libraries ###
 *.jar
+lib/
