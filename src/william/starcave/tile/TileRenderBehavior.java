@@ -29,4 +29,16 @@ public abstract class TileRenderBehavior {
 
     private static class TileRenderBehaviorNONE extends TileRenderBehavior {
     }
+
+    public static class TileRenderBehaviorALL_SIDES extends TileRenderBehavior {
+        private final String texture;
+        public TileRenderBehaviorALL_SIDES(String texture) {
+            this.texture = texture;
+        }
+
+        @Override
+        protected String getTextureFromSide() {
+            return texture;
+        }
+    }
 }
