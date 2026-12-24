@@ -35,7 +35,6 @@ public class VAOMesh implements Mesh {
         }
         this.vertexData = vertexData;
         this.vertexCount = vertexCount;
-        vertexData.limit(vertexCount * vertexFormat.getCountBytes());
         this.ownsVertexData = false;
     }
 
@@ -44,7 +43,7 @@ public class VAOMesh implements Mesh {
         VBO = glGenBuffers();
 
         int oldLimit = vertexData.limit();
-        vertexData.limit(vertexCount * vertexFormat.getCountComponents());
+        vertexData.limit(vertexCount * vertexFormat.getCountBytes());
         glBindVertexArray(VAO);
         glBindBuffer(GL_ARRAY_BUFFER, VBO);
         glBufferData(GL_ARRAY_BUFFER, vertexData, GL_STATIC_DRAW);
