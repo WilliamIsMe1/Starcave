@@ -33,3 +33,7 @@ bin/
 ### Libraries ###
 *.jar
 lib/
+
+### Logs ###
+*.log
+game/logs/
