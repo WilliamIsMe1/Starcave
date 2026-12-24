@@ -58,11 +58,11 @@ public class Starcave implements Runnable {
     }
 
     private void init() {
-//        try {
-//            DEBUG.start();
-//        } catch (IOException e) {
-//            LOGGER.warn("Debug window process failed to start");
-//        }
+        try {
+            DEBUG.start();
+        } catch (IOException e) {
+            LOGGER.warn("Debug window process failed to start");
+        }
         StarcaveTiles.registerTiles(this);
 
         WINDOW.init();
@@ -91,8 +91,8 @@ public class Starcave implements Runnable {
     }
 
     private void update() {
-        DEBUG.clear();
         world.update();
+        DEBUG.push();
     }
 
     private void render() {
@@ -103,7 +103,9 @@ public class Starcave implements Runnable {
         LOGGER.info("Cleaning up resources");
         TEXTURE_MANAGER.cleanup();
         SHADER_MANAGER.cleanup();
-//        DEBUG.stop();
+        try {
+            DEBUG.stop();
+        } catch (Exception ignored) {}
         WINDOW.cleanup();
         instanceExists = false;
     }

@@ -40,7 +40,7 @@ public class Player extends Entity {
     private void updateCameraPosition() {
         double deltaX = starcave.INPUT_MANAGER.getMouseX() - starcave.INPUT_MANAGER.getLastMouseX();
         double deltaY = starcave.INPUT_MANAGER.getMouseY() - starcave.INPUT_MANAGER.getLastMouseY();
-        starcave.DEBUG.log("Player deltas: %f %f".formatted(deltaX, deltaY));
+        starcave.DEBUG.setProperty("Player deltas", "%f %f".formatted(deltaX, deltaY));
 
         if (!mouseCaptured) {
             if (deltaX != 0.0 || deltaY != 0.0) {
@@ -64,7 +64,7 @@ public class Player extends Entity {
 
         float pitch = (float) Math.toRadians(pitchDeg);
         float yaw   = (float) Math.toRadians(yawDeg);
-        starcave.DEBUG.log("Player angle: %f %f".formatted(pitchDeg, yawDeg));
+        starcave.DEBUG.setProperty("Player angle", "%f %f".formatted(pitchDeg, yawDeg));
         cameraDirection.set(
                 (float) (Math.cos(pitch) * Math.sin(yaw)),
                 (float) Math.sin(pitch),

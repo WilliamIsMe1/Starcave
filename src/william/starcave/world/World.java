@@ -100,7 +100,7 @@ public class World {
     public void update() {
 
         Vector3f position = player.getPosition();
-        starcave.DEBUG.log("Player position: " + position.toString());
+        starcave.DEBUG.setProperty("Player position", position.toString());
         final int radius = 3;
         int cameraCenterX = (int) position.x;
         int cameraCenterY = (int) position.y;
